@@ -1,0 +1,52 @@
+name: refresh-stable-json
+
+# 把官方 stable.json 改造成我们自己的版本源，发布到 GitHub Pages。
+# 触发条件：每 6 小时一次 + 手动。之所以不挂在 haos 仓的 release 事件上，
+# 是为了不让 haos 仓持有本仓的写权限 token。
+
+on:
+  schedule:
+    - cron: "17 */6 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: refresh
+  cancel-in-progress: false
+
+jobs:
+  refresh:
+    runs-on: ubuntu-24.04
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Generate stable.json
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: python3 scripts/gen.py
+
+      - name: Show diff summary
+        run: |
+          python3 - <<'PY'
+          import json
+          d = json.load(open("stable.json", encoding="utf-8"))
+          print("channel      :", d["channel"])
+          print("os (board)   :", d["hassos"]["generic-aarch64"])
+          print("supervisor   :", d["supervisor"])
+          print("ota          :", d["ota"])
+          print("images.sup   :", d["images"]["supervisor"])
+          PY
+
+      - name: Commit if changed
+        run: |
+          git config user.name  "haos-meta-bot"
+          git config user.email "haos-meta-bot@users.noreply.github.com"
+          git add stable.json
+          if git diff --cached --quiet; then
+            echo "无变化，跳过提交"
+          else
+            git commit -m "refresh: $(python3 -c 'import json;print(json.load(open("stable.json"))["hassos"]["generic-aarch64"])')"
+            git push
+          fi

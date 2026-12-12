@@ -39,7 +39,7 @@
     "odroid-m1s": "18.4",
     "odroid-n2": "18.4",
     "generic-x86-64": "18.4",
-    "generic-aarch64": "18.4",
+    "generic-aarch64": "18.6",
     "khadas-vim3": "18.4"
   },
   "hassos-upgrade": {
@@ -57,7 +57,7 @@
     "4": "4.20",
     "3": "3.13"
   },
-  "ota": "https://os-artifacts.home-assistant.io/{version}/{os_name}_{board}-{version}.raucb",
+  "ota": "https://github.com/spt11cn/haos/releases/download/{version}/haos_{board}-{version}.raucb",
   "cli": "2026.10.1",
   "dns": "2026.10.0",
   "audio": "2026.10.0",
@@ -65,7 +65,7 @@
   "observer": "2026.08.0",
   "images": {
     "core": "ghcr.io/home-assistant/{machine}-homeassistant",
-    "supervisor": "ghcr.io/home-assistant/{arch}-hassio-supervisor",
+    "supervisor": "ghcr.io/spt11cn/{arch}-hassio-supervisor",
     "cli": "ghcr.io/home-assistant/{arch}-hassio-cli",
     "audio": "ghcr.io/home-assistant/{arch}-hassio-audio",
     "dns": "ghcr.io/home-assistant/{arch}-hassio-dns",

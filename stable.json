@@ -39,7 +39,7 @@
     "odroid-m1s": "18.4",
     "odroid-n2": "18.4",
     "generic-x86-64": "18.4",
-    "generic-aarch64": "18.4.11",
+    "generic-aarch64": "18.4.12",
     "khadas-vim3": "18.4"
   },
   "hassos-upgrade": {
